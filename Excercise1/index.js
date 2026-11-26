@@ -14,7 +14,7 @@ const openrouter = new OpenAI({
 
 
 
-const generateOutline = async (topic, temperature = 0.7) => {
+const generateOutline = async (topic, temperature = 0.2) => {
     const stream = await openrouter.chat.completions.create({
         model: 'openai/gpt-4o-mini',
         messages: [
