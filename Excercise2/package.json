@@ -1,0 +1,17 @@
+{
+  "name": "excercise2",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "type": "module",
+  "dependencies": {
+    "@fal-ai/client": "^1.11.0",
+    "dotenv": "^18.0.10",
+    "openai": "^7.65.0",
+    "replicate": "^1.4.0"
+  }
+}
