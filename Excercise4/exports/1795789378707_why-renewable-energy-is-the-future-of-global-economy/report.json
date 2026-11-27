@@ -1,0 +1,34 @@
+{
+  "totalTimeSec": 20.01,
+  "totalCostUSD": 0.01547,
+  "steps": [
+    {
+      "task": "Content Creation",
+      "status": "SUCCESS",
+      "ms": 10178,
+      "costUSD": 0.00047,
+      "note": "Model: openai/gpt-4o-mini"
+    },
+    {
+      "task": "Audio Narration",
+      "status": "SUCCESS",
+      "ms": 3914,
+      "costUSD": 0.015,
+      "note": ""
+    },
+    {
+      "task": "Header Image",
+      "status": "SUCCESS",
+      "ms": 8143,
+      "costUSD": 0,
+      "note": "Model: recraft/recraft-v4.1-flash-v2:free"
+    },
+    {
+      "task": "Thumbnail Image",
+      "status": "SUCCESS",
+      "ms": 1685,
+      "costUSD": 0,
+      "note": "Model: recraft/recraft-v4.1-flash-v2:free"
+    }
+  ]
+}
