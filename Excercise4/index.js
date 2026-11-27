@@ -2,9 +2,7 @@ import "dotenv/config";
 import fs from "node:fs/promises";
 import path from "node:path";
 
-// ==========================================
-// 1. OPENROUTER CONFIGURATION
-// ==========================================
+
 const API_KEY = process.env.OPENROUTER_API_KEY || process.env.OPENAI_API_KEY;
 if (!API_KEY) {
   console.error("❌ CILAD: Fadlan ku dar OPENROUTER_API_KEY faylka .env");
@@ -32,9 +30,7 @@ async function openRouterRequest(endpoint, body) {
   return res;
 }
 
-// ==========================================
-// 2. COST TRACKING & PERFORMANCE MONITORING
-// ==========================================
+
 const PRICING = {
   "openai/gpt-4o-mini": { in: 0.15 / 1_000_000, out: 0.60 / 1_000_000 },
   "openai/gpt-4o": { in: 2.50 / 1_000_000, out: 10.00 / 1_000_000 },
@@ -58,7 +54,7 @@ class Monitor {
   }
   calcTokens(model, usage) {
     if (!usage) return 0;
-    if (typeof usage.cost === "number") return usage.cost; // OpenRouter mararka qaar si toos ah ayay u soo dirtaa
+    if (typeof usage.cost === "number") return usage.cost; 
     const rate = PRICING[model] || PRICING["openai/gpt-4o-mini"];
     return usage.prompt_tokens * rate.in + usage.completion_tokens * rate.out;
   }
@@ -71,9 +67,7 @@ class Monitor {
   }
 }
 
-// ==========================================
-// 3. QUALITY CONTROL (RETRY & FALLBACK)
-// ==========================================
+
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function runWithResilience(name, primaryFn, fallbackFn = null, retries = 2) {
@@ -92,9 +86,9 @@ async function runWithResilience(name, primaryFn, fallbackFn = null, retries = 2
   throw new Error(`❌ [${name}] Wuu fashilmay gebi ahaanba.`);
 }
 
-// ==========================================
-// 4. CONTENT CREATION (ARTICLES, SUMMARIES, SOCIAL)
-// ==========================================
+
+//  CONTENT CREATION (ARTICLES, SUMMARIES, SOCIAL)
+
 async function createContent(topic, monitor) {
   const timer = monitor.start("Content Creation");
 
@@ -137,9 +131,8 @@ async function createContent(topic, monitor) {
   }
 }
 
-// ==========================================
-// 5. VISUAL DESIGN (FIXED OPENROUTER IMAGES)
-// ==========================================
+//VISUAL DESIGN (FIXED OPENROUTER IMAGES)
+
 const DUMMY_PNG = Buffer.from(
   "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
   "base64"
@@ -153,7 +146,7 @@ async function getImageModel() {
   });
   const json = await res.json();
   const models = json.data || [];
-  // Marka hore raadi mid bilaash ah (:free), haddii la waayo qaado midka ugu jaban
+  
   const freeModel = models.find((m) => m.id && m.id.endsWith(":free"));
   cachedImageModel = freeModel ? freeModel.id : "black-forest-labs/flux.2-klein-4b";
   return cachedImageModel;
@@ -168,7 +161,7 @@ async function fetchOpenRouterImage(prompt, aspectRatio) {
   });
   const json = await res.json();
 
-  // HALKAN AYAA CILADDU KU JIRTAY: .at(0) ayaa soo saaraysa sawirka koowaad ee liiska
+ 
   const imgObj = Array.isArray(json.data) ? json.data.at(0) : null;
 
   if (imgObj && imgObj.b64_json) {
@@ -197,7 +190,7 @@ async function createVisuals(title, monitor) {
     monitor.end(t1, 0, "FAILED", e.message);
   }
 
-  // B. Thumbnail Image (1:1)
+
   const t2 = monitor.start("Thumbnail Image");
   let thumbImg = DUMMY_PNG;
   try {
@@ -218,9 +211,8 @@ async function createVisuals(title, monitor) {
 
 
 
-// ==========================================
-// 6. AUDIO PRODUCTION (VOICE & EMOTIONS)
-// ==========================================
+//  AUDIO PRODUCTION (VOICE & EMOTIONS)
+
 function pcmToWav(pcmBuffer, sampleRate = 24000) {
   const header = Buffer.alloc(44);
   header.write("RIFF", 0);
@@ -280,7 +272,7 @@ async function createAudio(script, monitor) {
         }
         return { buffer: pcmToWav(Buffer.concat(chunks)), ext: "wav" };
       },
-      // Fallback: OpenRouter /audio/speech endpoint
+      // Fallback: 
       async () => {
         const res = await openRouterRequest("/audio/speech", {
           model: "mistralai/voxtral-mini-tts-2603",
@@ -301,9 +293,7 @@ async function createAudio(script, monitor) {
   }
 }
 
-// ==========================================
-// 7. EXPORT SYSTEM (CONTENT SUITE PACKAGER)
-// ==========================================
+// EXPORT SYSTEM (CONTENT SUITE PACKAGER)
 async function exportSuite(topic, content, visuals, audio, report) {
   const slug = topic.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
   const outDir = path.resolve("./exports", `${Date.now()}_${slug}`);
@@ -321,9 +311,9 @@ if (audio.buffer.length > 0) {
 await fs.writeFile(path.join(outDir, "report.json"), JSON.stringify(report, null, 2), "utf-8");
 return outDir;
 }
-// ==========================================
-// 8. BATCH PROCESSING PIPELINE
-// ==========================================
+
+//  BATCH PROCESSING PIPELINE
+
 const TOPICS = [
   "The Impact of Artificial Intelligence on Modern Healthcare",
   "Why Renewable Energy is the Future of Global Economy",
